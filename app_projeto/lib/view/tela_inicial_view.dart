@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:app_projeto/controller/treino_selecionado_controller.dart';
 import 'package:app_projeto/controller/treinos_controller.dart';
@@ -7,33 +8,54 @@ class TelaInicialView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-final treinoSelecionado =
-    TreinoSelecionadoController.treinoSelecionado;
+    final treinoSelecionado =
+        TreinoSelecionadoController.treinoSelecionado;
 
-final nomeTreino =
-    treinoSelecionado?['nome'] as String? ?? 'Peito e Tríceps';
+    final nomeTreino =
+        treinoSelecionado?['nome'] as String? ?? 'Peito e Tríceps';
 
-final List<Map<String, String>> exercicios =
-    treinoSelecionado == null
-        ? [
-            {
-              'nome': 'Supino reto',
-              'series': '4 séries × 10 repetições',
-            },
-            {
-              'nome': 'Supino inclinado',
-              'series': '3 séries × 10 repetições',
-            },
-            {
-              'nome': 'Tríceps pulley',
-              'series': '3 séries × 12 repetições',
-            },
-            {
-              'nome': 'Tríceps francês',
-              'series': '3 séries × 12 repetições',
-            },
-          ]
-        : TreinosController.obterExercicios(nomeTreino);
+    // Verifica se o treino selecionado possui exercícios personalizados.
+    final List<Map<String, String>> exercicios;
+
+    if (treinoSelecionado == null) {
+      exercicios = [
+        {
+          'nome': 'Supino reto',
+          'series': '4 séries × 10 repetições',
+        },
+        {
+          'nome': 'Supino inclinado',
+          'series': '3 séries × 10 repetições',
+        },
+        {
+          'nome': 'Tríceps pulley',
+          'series': '3 séries × 12 repetições',
+        },
+        {
+          'nome': 'Tríceps francês',
+          'series': '3 séries × 12 repetições',
+        },
+      ];
+    } else {
+      final exerciciosSalvos = treinoSelecionado['exercicios'];
+
+      if (exerciciosSalvos is List && exerciciosSalvos.isNotEmpty) {
+        exercicios = exerciciosSalvos.map<Map<String, String>>((item) {
+          final exercicio = Map<String, dynamic>.from(item);
+
+          return {
+            'nome': exercicio['nome']?.toString() ?? 'Exercício',
+            'series':
+                '${exercicio['series'] ?? 3} séries × '
+                '${exercicio['repeticoes'] ?? 10} repetições',
+          };
+        }).toList();
+      } else {
+        // Mantém compatibilidade com os treinos predefinidos.
+        exercicios = TreinosController.obterExercicios(nomeTreino);
+      }
+    }
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('GymTrack'),
@@ -49,10 +71,8 @@ final List<Map<String, String>> exercicios =
 
       body: Padding(
         padding: const EdgeInsets.all(20),
-
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-
           children: [
             const Text(
               'Olá!',
@@ -83,63 +103,62 @@ final List<Map<String, String>> exercicios =
 
             Text(
               nomeTreino,
-              style: TextStyle(fontSize: 16),
+              style: const TextStyle(fontSize: 16),
             ),
 
             const SizedBox(height: 15),
 
             Expanded(
-              child: ListView.builder(
-                itemCount: exercicios.length,
+              child: exercicios.isEmpty
+                  ? const Center(
+                      child: Text('Nenhum exercício cadastrado neste treino.'),
+                    )
+                  : ListView.builder(
+                      itemCount: exercicios.length,
+                      itemBuilder: (context, index) {
+                        final exercicio = exercicios[index];
 
-                itemBuilder: (context, index) {
-                  final exercicio = exercicios[index];
+                        return Card(
+                          margin: const EdgeInsets.only(bottom: 12),
+                          child: ListTile(
+                            leading: const CircleAvatar(
+                              child: Icon(Icons.fitness_center),
+                            ),
 
-                  return Card(
-                    margin: const EdgeInsets.only(bottom: 12),
+                            title: Text(
+                              exercicio['nome']!,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
 
-                    child: ListTile(
-                      leading: const CircleAvatar(
-                        child: Icon(Icons.fitness_center),
-                      ),
+                            subtitle: Text(
+                              exercicio['series']!,
+                            ),
 
-                      title: Text(
-                        exercicio['nome']!,
-                        style: const TextStyle(
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
+                            trailing: const Icon(
+                              Icons.arrow_forward_ios,
+                              size: 18,
+                            ),
 
-                      subtitle: Text(
-                        exercicio['series']!,
-                      ),
-
-                      trailing: const Icon(
-                        Icons.arrow_forward_ios,
-                        size: 18,
-                      ),
-
-                      onTap: () {
-                        Navigator.pushNamed(
-                          context,
-                          'detalhes_exercicio',
-                          arguments: exercicio,
+                            onTap: () {
+                              Navigator.pushNamed(
+                                context,
+                                'detalhes_exercicio',
+                                arguments: exercicio,
+                              );
+                            },
+                          ),
                         );
                       },
                     ),
-                  );
-                },
-              ),
             ),
           ],
         ),
       ),
 
-      // BARRA INFERIOR
       bottomNavigationBar: BottomNavigationBar(
-        // CORREÇÃO:
         type: BottomNavigationBarType.fixed,
-
         currentIndex: 0,
 
         onTap: (index) {
@@ -165,22 +184,18 @@ final List<Map<String, String>> exercicios =
             icon: Icon(Icons.home),
             label: 'Início',
           ),
-
           BottomNavigationBarItem(
             icon: Icon(Icons.fitness_center),
             label: 'Treinos',
           ),
-
           BottomNavigationBarItem(
             icon: Icon(Icons.list),
             label: 'Exercícios',
           ),
-
           BottomNavigationBarItem(
             icon: Icon(Icons.favorite),
             label: 'Favoritos',
           ),
-
           BottomNavigationBarItem(
             icon: Icon(Icons.person),
             label: 'Perfil',

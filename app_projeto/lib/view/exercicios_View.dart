@@ -1,4 +1,6 @@
+
 import 'package:flutter/material.dart';
+import 'historico_exercicios_view.dart';
 
 class ExerciciosView extends StatefulWidget {
   const ExerciciosView({super.key});
@@ -122,6 +124,21 @@ class _ExerciciosViewState extends State<ExerciciosView> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Exercícios'),
+        actions: [
+          IconButton(
+            tooltip: 'Histórico de exercícios',
+            icon: const Icon(Icons.history),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) =>
+                      const HistoricoExerciciosView(),
+                ),
+              );
+            },
+          ),
+        ],
       ),
 
       body: Padding(

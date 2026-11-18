@@ -36,6 +36,9 @@ dependencies:
   cupertino_icons: ^1.0.8
   get_it: ^9.3.0
   device_preview_plus: ^2.8.6
+  firebase_core: ^5.1.0
+  firebase_auth: ^7.0.1
+  cloud_firestore: ^7.2.0
 
 dev_dependencies:
   flutter_test:

@@ -1,9 +1,8 @@
 
-
 import 'package:app_projeto/view/favoritos_view.dart';
 import 'package:app_projeto/view/cadastro_usuario_view.dart';
 import 'package:app_projeto/view/detalhes_exercicio_view.dart';
-import 'package:app_projeto/view/exercicios_View.dart';
+import 'package:app_projeto/view/exercicios_view.dart';
 import 'package:app_projeto/view/login_view.dart';
 import 'package:app_projeto/view/perfil_view.dart';
 import 'package:app_projeto/view/recuperar_senha_view.dart';
@@ -11,12 +10,21 @@ import 'package:app_projeto/view/sobre_view.dart';
 import 'package:app_projeto/view/tela_inicial_view.dart';
 import 'package:app_projeto/view/treinos_view.dart';
 import 'package:device_preview_plus/device_preview_plus.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 
-void main() {
+import 'firebase_options.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+
   runApp(
     DevicePreview(
-      builder: (context) => const MainApp()
+      builder: (context) => const MainApp(),
     ),
   );
 }
@@ -49,7 +57,6 @@ class MainApp extends StatelessWidget {
           builder: (context) => LoginView(),
         );
       },
-
     );
   }
 }

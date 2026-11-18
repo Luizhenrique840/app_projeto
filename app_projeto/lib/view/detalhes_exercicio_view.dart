@@ -1,4 +1,6 @@
+
 import 'package:flutter/material.dart';
+import 'cadastro_registro_exercicio_view.dart';
 
 class DetalhesExercicioView extends StatelessWidget {
   const DetalhesExercicioView({super.key});
@@ -203,6 +205,33 @@ class DetalhesExercicioView extends StatelessWidget {
               titulo: 'Dicas importantes',
               texto: detalhes['dica']!,
               icone: Icons.lightbulb_outline,
+            ),
+
+            const SizedBox(height: 25),
+
+            // Botão para registrar o desempenho do exercício
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton.icon(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) =>
+                          CadastroRegistroExercicioView(
+                        nomeExercicio: nome,
+                      ),
+                    ),
+                  );
+                },
+                icon: const Icon(Icons.add_chart),
+                label: const Text('Registrar desempenho'),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.blue,
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(vertical: 15),
+                ),
+              ),
             ),
           ],
         ),

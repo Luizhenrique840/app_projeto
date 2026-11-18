@@ -43,3 +43,17 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Arquivos de configuração e credenciais
+.env
+**/.env
+
+# Firebase Hosting temporário
+.firebase/
+
+# Dependências do Node.js
+node_modules/
+**/node_modules/
+
+# Backend Node.js antigo
+gymtrack_api/

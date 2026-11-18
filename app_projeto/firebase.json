@@ -1,0 +1,36 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "gymtrack-c74d8",
+          "appId": "1:431338593061:android:457d7ef85b2117e1ccd8cc",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "gymtrack-c74d8",
+          "configurations": {
+            "android": "1:431338593061:android:457d7ef85b2117e1ccd8cc",
+            "web": "1:431338593061:web:10d7dd9203be8a37ccd8cc"
+          }
+        }
+      }
+    }
+  },
+  "hosting": {
+    "public": "build/web",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  }
+}
